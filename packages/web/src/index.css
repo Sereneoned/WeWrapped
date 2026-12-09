@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="obsidian"] {
+  --bg-canvas: #07090e;
+  --bg-surface: #0f131d;
+  --bg-elevated: rgba(255, 255, 255, 0.055);
+  --bg-elevated-strong: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --text-primary: #f6f7fb;
+  --text-secondary: #a2acc0;
+  --text-muted: #6c768b;
+  --accent-emerald: #10d98b;
+  --accent-coral: #ff5d47;
+  --accent-amber: #f5c451;
+  --accent-sky: #38bdf8;
+  --slide-shadow: 0 28px 90px rgba(0, 0, 0, 0.65);
+  --glow-1: rgba(16, 217, 139, 0.2);
+  --glow-2: rgba(255, 93, 71, 0.18);
+  --glow-3: rgba(245, 196, 81, 0.14);
+}
+
+[data-theme="almanac"] {
+  --bg-canvas: #f5f0e6;
+  --bg-surface: #fffdf8;
+  --bg-elevated: rgba(22, 22, 20, 0.045);
+  --bg-elevated-strong: rgba(22, 22, 20, 0.085);
+  --border-subtle: rgba(22, 22, 20, 0.11);
+  --border-strong: rgba(22, 22, 20, 0.22);
+  --text-primary: #171715;
+  --text-secondary: #52514c;
+  --text-muted: #84827a;
+  --accent-emerald: #147a52;
+  --accent-coral: #d9442a;
+  --accent-amber: #b97714;
+  --accent-sky: #1d63c4;
+  --slide-shadow: 0 24px 70px rgba(34, 28, 18, 0.14);
+  --glow-1: rgba(20, 122, 82, 0.13);
+  --glow-2: rgba(217, 68, 42, 0.12);
+  --glow-3: rgba(185, 119, 20, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-editorial {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-pill {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+}
+
+.story-grain {
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.story-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.12) 100%);
+}
+
+[data-theme="almanac"] .story-grain::before {
+  background-image: radial-gradient(rgba(22, 22, 20, 0.06) 1px, transparent 0);
+}
+
+/* Custom sleek thin scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Kinetic aurora float, shimmer, and equalizer animations */
+@keyframes auroraDriftA {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(28px, 24px) scale(1.12); }
+}
+
+@keyframes auroraDriftB {
+  0%, 100% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(-26px, -22px) scale(1.14); }
+}
+
+.aurora-orb-1 {
+  animation: auroraDriftA 9s ease-in-out infinite;
+}
+
+.aurora-orb-2 {
+  animation: auroraDriftB 11s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0% { background-position: -180% 0; }
+  100% { background-position: 180% 0; }
+}
+
+.text-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    var(--accent-emerald) 25%,
+    #ffffff 48%,
+    var(--accent-amber) 62%,
+    var(--accent-emerald) 85%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSweep 5.5s linear infinite;
+}
+
+[data-theme="almanac"] .text-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    var(--accent-emerald) 25%,
+    var(--accent-coral) 50%,
+    var(--accent-emerald) 78%
+  );
+}
+
+@keyframes eqBounce {
+  0%, 100% { height: 4px; }
+  50% { height: 13px; }
+}
+
+.eq-bar {
+  animation: eqBounce 0.72s ease-in-out infinite;
+}
+.eq-bar-0 { animation-delay: 0s; }
+.eq-bar-1 { animation-delay: 0.18s; }
+.eq-bar-2 { animation-delay: 0.36s; }
+

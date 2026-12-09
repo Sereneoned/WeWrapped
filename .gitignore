@@ -1,0 +1,10 @@
+﻿node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist-reports/*.html
+dist-reports/*.json
+!dist-reports/.gitkeep
+.DS_Store
+Thumbs.db
+tsconfig.tsbuildinfo
